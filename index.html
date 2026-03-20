@@ -1,0 +1,100 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tessera · 图样编码库</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <main class="layout">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Personal Memory Toolkit</p>
+        <h1>Tessera 图样编码库</h1>
+        <p class="subtitle">上传图样、绑定关键词、快速检索、复制与粘贴、随时编辑与撤销。</p>
+      </div>
+      <div class="hero-actions">
+        <span id="stats" class="chip">0 个图样</span>
+      </div>
+    </header>
+
+    <section class="panel" aria-label="上传图样">
+      <h2>添加新图样</h2>
+      <form id="upload-form" class="upload-grid">
+        <label>
+          图片文件
+          <input id="image-input" type="file" accept="image/*" required />
+        </label>
+        <label>
+          图样名称
+          <input id="title-input" type="text" placeholder="例如：和平鸽" />
+        </label>
+        <label class="span-2">
+          查找词（用空格/逗号分隔）
+          <input id="keywords-input" type="text" placeholder="例如：和平, 鸽子, 白鸽" required />
+        </label>
+        <button class="btn btn-primary" type="submit">保存图样</button>
+      </form>
+      <p id="upload-message" class="hint"></p>
+    </section>
+
+    <section class="panel panel-split">
+      <div>
+        <h2>搜索图样</h2>
+        <input id="search-input" type="search" placeholder="输入关键词，例如：和平" />
+      </div>
+      <div class="clipboard-box" id="clipboard-box" tabindex="0">
+        <h3>复制/粘贴方框</h3>
+        <p>先点卡片上的“复制图片”，再点击这里并按 Ctrl+V，可快速粘贴查看。</p>
+        <div id="paste-preview" class="paste-preview">暂无粘贴内容</div>
+        <div class="clipboard-actions">
+          <button id="paste-last-btn" class="btn" type="button">粘贴最近复制</button>
+          <button id="clear-paste-btn" class="btn" type="button">清空</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>图库</h2>
+      <div id="gallery" class="gallery"></div>
+      <p id="empty-state" class="hint">还没有图样，先上传一张开始。</p>
+    </section>
+  </main>
+
+  <template id="card-template">
+    <article class="card">
+      <img class="thumb" alt="图样" />
+      <div class="card-body">
+        <h3 class="card-title"></h3>
+        <p class="keywords"></p>
+        <p class="meta"></p>
+        <div class="actions">
+          <button data-action="copy" class="btn" type="button">复制图片</button>
+          <button data-action="pin" class="btn" type="button">置顶</button>
+          <button data-action="edit" class="btn" type="button">编辑</button>
+          <button data-action="delete" class="btn" type="button">删除</button>
+        </div>
+        <form class="edit-form hidden" novalidate>
+          <label>
+            图样名称
+            <input name="title" type="text" required />
+          </label>
+          <label>
+            查找词
+            <input name="keywords" type="text" required />
+          </label>
+          <div class="actions">
+            <button data-action="save" class="btn btn-primary" type="submit">保存修改</button>
+            <button data-action="cancel" class="btn" type="button">取消</button>
+            <button data-action="undo" class="btn" type="button">撤销上次修改</button>
+          </div>
+        </form>
+      </div>
+    </article>
+  </template>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
