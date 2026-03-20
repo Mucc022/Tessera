@@ -20,9 +20,43 @@
       </div>
     </header>
 
+    <section class="panel" aria-label="云端连接设置">
+      <h2>云端同步设置（Supabase）</h2>
+      <div class="config-grid">
+        <form id="config-form" class="upload-grid" novalidate>
+          <label>
+            Project URL
+            <input id="supabase-url-input" type="text" placeholder="https://xxxx.supabase.co" required />
+          </label>
+          <label>
+            Anon Key
+            <input id="supabase-key-input" type="text" placeholder="eyJ..." required />
+          </label>
+          <div class="actions span-2">
+            <button class="btn btn-primary" type="submit">保存并连接</button>
+            <button id="clear-config-btn" class="btn" type="button">清空配置</button>
+          </div>
+        </form>
+
+        <div class="auth-box">
+          <h3>账号登录</h3>
+          <p class="hint">登录后才可上传、编辑、删除，且只访问你自己的数据。</p>
+          <form id="auth-form" class="actions" novalidate>
+            <input id="email-input" type="email" placeholder="你的邮箱" required />
+            <button class="btn" type="submit">发送登录链接</button>
+          </form>
+          <div class="actions">
+            <button id="sign-out-btn" class="btn" type="button">退出登录</button>
+          </div>
+          <p id="auth-status" class="hint">未连接</p>
+        </div>
+      </div>
+      <p id="sync-message" class="hint"></p>
+    </section>
+
     <section class="panel" aria-label="上传图样">
       <h2>添加新图样</h2>
-      <form id="upload-form" class="upload-grid">
+      <form id="upload-form" class="upload-grid" novalidate>
         <label>
           图片文件
           <input id="image-input" type="file" accept="image/*" required />
@@ -35,7 +69,7 @@
           查找词（用空格/逗号分隔）
           <input id="keywords-input" type="text" placeholder="例如：和平, 鸽子, 白鸽" required />
         </label>
-        <button class="btn btn-primary" type="submit">保存图样</button>
+        <button id="upload-btn" class="btn btn-primary" type="submit">保存图样</button>
       </form>
       <p id="upload-message" class="hint"></p>
     </section>
@@ -59,7 +93,7 @@
     <section class="panel">
       <h2>图库</h2>
       <div id="gallery" class="gallery"></div>
-      <p id="empty-state" class="hint">还没有图样，先上传一张开始。</p>
+      <p id="empty-state" class="hint">未连接或暂无图样。先配置并登录，再上传第一张图。</p>
     </section>
   </main>
 
@@ -95,6 +129,7 @@
     </article>
   </template>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./app.js" defer></script>
 </body>
 </html>
